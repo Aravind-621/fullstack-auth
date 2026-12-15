@@ -1,7 +1,5 @@
 import "dotenv/config";
-
 import app from "./app.js";
-
 import prisma from "./config/prisma.js";
 
 const PORT = Number(process.env.PORT || 5000);
@@ -14,7 +12,7 @@ const startServer = async () => {
         console.log("MySQL connected successfully");
 
         // Start Express server
-        app.listen(PORT, () => {
+        app.listen(PORT, "0.0.0.0",() => {
             console.log(
                 `Server running at http://localhost:${PORT}`
             );
